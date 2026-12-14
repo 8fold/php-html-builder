@@ -30,17 +30,15 @@
     "php": "^8.4.1"
   },
   "require-dev": {
-    "symfony/process": "^8.0",
-
-    "squizlabs/php_codesniffer": "^4.0",
+    "8fold/php-efqs-rules": "^0.7.2",
     "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
-
+    "phpstan/extension-installer": "*",
     "phpstan/phpstan": "^2.0.0",
     "phpstan/phpstan-strict-rules": "^2.1",
+    "phpunit/phpunit": "^13.0",
     "spaze/phpstan-disallowed-calls": "^4.15",
-    "phpstan/extension-installer": "*",
-
-    "phpunit/phpunit": "^13.0"
+    "squizlabs/php_codesniffer": "^4.0",
+    "symfony/process": "^8.0"
   },
   "scripts": {
     "prod": "@production",

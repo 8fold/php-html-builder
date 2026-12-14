@@ -25,6 +25,10 @@
         <exclude-pattern>*/tests/*</exclude-pattern>
     </rule>
 
+    <!-- 8fold Quality Suite sniffs (not a phpcodesniffer-standard package, so the path is explicit) -->
+    <config name="installed_paths" value="vendor/8fold/php-efqs-rules/phpcs"/>
+    <rule ref="EfqsPHPCS.Methods.MagicMethodsMustNotBeCalledDirectly"/>
+
     <!-- Exclusions -->
     <exclude-pattern>*/vendor/*</exclude-pattern>
 </ruleset>
