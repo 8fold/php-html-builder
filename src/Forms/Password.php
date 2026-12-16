@@ -13,7 +13,7 @@ use Eightfold\HtmlBuilder\PropertyInterface;
 use Eightfold\HtmlBuilder\Forms\PasswordAutocomplete;
 use Eightfold\HtmlBuilder\Forms\ControlProperties;
 
-class Password implements Stringable
+final class Password implements Stringable
 {
     private string $id;
 

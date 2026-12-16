@@ -11,7 +11,7 @@ use Eightfold\HtmlBuilder\Components\Copyright;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class CopyrightTest extends TestCase
+final class CopyrightTest extends TestCase
 {
     #[Test]
     public function can_use_default(): void

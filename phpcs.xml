@@ -25,7 +25,7 @@
     <rule ref="EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested"/>
     <rule ref="EfqsPHPCS.ControlStructures.LoopsMustBeDeclaredOnOneLine"/>
     <rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
-    <!-- <rule ref="EfqsPHPCS.Classes.ConcreteClassesMustBeFinal"/> -->
+    <rule ref="EfqsPHPCS.Classes.ConcreteClassesMustBeFinal"/>
     <rule ref="EfqsPHPCS.Classes.AbstractClassesMustDeclareRationale"/>
     <rule ref="EfqsPHPCS.Classes.SubclassesMustDeclareRationale"/>
 

@@ -11,7 +11,7 @@ use Eightfold\HtmlBuilder\PropertyInterface;
 
 use Eightfold\HtmlBuilder\Forms\ControlProperties;
 
-class TextArea implements Stringable
+final class TextArea implements Stringable
 {
     private string $id;
 

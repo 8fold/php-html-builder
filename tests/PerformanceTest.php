@@ -15,7 +15,7 @@ use Eightfold\HtmlBuilder\Comment;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class PerformanceTest extends TestCase
+final class PerformanceTest extends TestCase
 {
     /**
      * @return list<Element|Comment> [description]

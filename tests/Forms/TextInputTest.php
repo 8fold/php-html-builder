@@ -13,7 +13,7 @@ use Eightfold\HtmlBuilder\Element;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class TextInputTest extends TestCase
+final class TextInputTest extends TestCase
 {
     private static function collapsedHtml(string $html): string
     {

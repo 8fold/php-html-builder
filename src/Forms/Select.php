@@ -14,7 +14,7 @@ use Eightfold\HtmlBuilder\Forms\ControlProperties;
 use Eightfold\HtmlBuilder\Forms\SelectType;
 use Eightfold\HtmlBuilder\Forms\Fieldset;
 
-class Select implements Stringable
+final class Select implements Stringable
 {
     private string $id;
 

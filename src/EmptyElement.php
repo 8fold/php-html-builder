@@ -29,7 +29,7 @@ use Stringable;
  * @method static static track(string ...$properties)
  * @method static static wbr(string ...$properties)
  */
-class EmptyElement implements PropertyInterface
+final class EmptyElement implements PropertyInterface
 {
     public static function create(string $name, string ...$properties): static
     {

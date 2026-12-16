@@ -166,7 +166,7 @@ use Eightfold\HtmlBuilder\Properties;
  * @method static static rbc(string|\Stringable ...$content)
  * @method static static rtc(string|\Stringable ...$content)
  */
-class Element implements PropertyInterface
+final class Element implements PropertyInterface
 {
     public const ORDERED = Properties::ORDERED;
 

@@ -8,7 +8,7 @@ use Stringable;
 use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 
-class Document implements Stringable
+final class Document implements Stringable
 {
     /**
      * @var array<string>

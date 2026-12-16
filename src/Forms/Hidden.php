@@ -9,7 +9,7 @@ use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 use Eightfold\HtmlBuilder\PropertyInterface;
 
-class Hidden implements PropertyInterface
+final class Hidden implements PropertyInterface
 {
     /**
      * @var list<string>

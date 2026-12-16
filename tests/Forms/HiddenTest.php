@@ -13,7 +13,7 @@ use Eightfold\HtmlBuilder\Element;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class HiddenTest extends TestCase
+final class HiddenTest extends TestCase
 {
     #[Test]
     public function can_set_value(): void // phpcs:ignore

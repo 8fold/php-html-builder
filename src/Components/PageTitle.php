@@ -7,7 +7,7 @@ use Stringable;
 
 use Eightfold\HtmlBuilder\Element;
 
-class PageTitle implements Stringable
+final class PageTitle implements Stringable
 {
     /**
      * @param string[] $titles

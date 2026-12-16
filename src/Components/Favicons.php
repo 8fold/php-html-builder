@@ -14,7 +14,7 @@ use Eightfold\HtmlBuilder\Components\FaviconMetroColors;
  * We use https://realfavicongenerator.net to generate favicon-related assets.
  * We presume the names of these assets will not be changed.
  */
-class Favicons implements Stringable
+final class Favicons implements Stringable
 {
     private string $appName = '';
 

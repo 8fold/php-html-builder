@@ -12,7 +12,7 @@ use Eightfold\HtmlBuilder\PropertyInterface;
 
 use Eightfold\HtmlBuilder\Forms\ControlProperties;
 
-class TextInput implements Stringable
+final class TextInput implements Stringable
 {
     private string $id;
 

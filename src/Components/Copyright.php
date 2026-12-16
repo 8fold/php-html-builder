@@ -7,7 +7,7 @@ use Stringable;
 
 use Eightfold\HtmlBuilder\Element;
 
-class Copyright implements Stringable
+final class Copyright implements Stringable
 {
     private bool $useCopyrightSymbol = true;
 

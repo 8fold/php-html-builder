@@ -11,7 +11,7 @@ use Eightfold\HtmlBuilder\PropertyInterface;
 
 use Eightfold\HtmlBuilder\Forms\SelectType;
 
-class Fieldset implements Stringable
+final class Fieldset implements Stringable
 {
     // phpcs:disable
     private string $warningId {

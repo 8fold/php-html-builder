@@ -17,7 +17,7 @@ use Eightfold\HtmlBuilder\Element;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class SelectTest extends TestCase
+final class SelectTest extends TestCase
 {
     private static function collapsedHtml(string $html): string
     {

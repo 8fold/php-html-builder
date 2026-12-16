@@ -16,7 +16,7 @@ use Eightfold\HtmlBuilder\Components\PageTitle;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class DocumentBaselineTest extends TestCase
+final class DocumentBaselineTest extends TestCase
 {
     #[Test]
     public function adding_lang_to_html_props_overrides_create(): void // phpcs:ignore

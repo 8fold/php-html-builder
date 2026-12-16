@@ -11,7 +11,7 @@ use Eightfold\HtmlBuilder\EmptyElement;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class EmptyElementBaselineTest extends TestCase
+final class EmptyElementBaselineTest extends TestCase
 {
     #[Test]
     public function has_correct_selfclosing_string(): void // phpcs:ignore

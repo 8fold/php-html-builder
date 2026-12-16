@@ -12,7 +12,7 @@ use Eightfold\HtmlBuilder\EmptyElement;
 use Eightfold\EfqsContracts\SubclassRationale;
 
 #[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
-class ElementBaselineTest extends TestCase
+final class ElementBaselineTest extends TestCase
 {
     #[Test]
     public function can_have_empty_props(): void // phpcs:ignore
