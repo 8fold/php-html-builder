@@ -1,5 +1,5 @@
 # Maintained in 8fold/php-repo-skeleton; do not edit outside of 8fold/php-repo-skeleton
-name: Is deployable on PHP 8.4
+name: Is deployable on PHP 8.6
 permissions:
   contents: read
 
@@ -20,7 +20,7 @@ jobs:
         # Pin to 2.4.0
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
         with:
-          php-version: '8.4'
+          php-version: '8.6'
 
       - name: Install dependencies
         run: composer install
