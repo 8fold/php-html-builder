@@ -22,7 +22,7 @@
     <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInSwitchOrMatch"/>
     <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeNested"/>
     <rule ref="EfqsPHPCS.ControlStructures.LoopsShouldNotBeDeclaredInsideClosures"/>
-    <!-- <rule ref="EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested"/> -->
+    <rule ref="EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested"/>
     <rule ref="EfqsPHPCS.ControlStructures.LoopsMustBeDeclaredOnOneLine"/>
     <rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
     <!-- <rule ref="EfqsPHPCS.Classes.ConcreteClassesMustBeFinal"/> -->

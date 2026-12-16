@@ -34,19 +34,13 @@ $variantCount = count($entries) - count($specsByElement);
 $eraOrder = ['2.0', '3.2', '4.01', 'X1.0', 'X1.1', '5', '5.1', '5.2'];
 $current = end($eraOrder);
 
+$eraIndex = array_flip($eraOrder);
+
 $groups = []; // key: last-appearance index in $eraOrder, or -1 for unspecified
 foreach ($specsByElement as $element => $specs) {
-    if ($specs === []) {
-        $groups[-1][] = $element;
-        continue;
-    }
-    $last = -1;
-    foreach ($specs as $spec) {
-        $index = array_search($spec, $eraOrder, true);
-        if ($index !== false && $index > $last) {
-            $last = $index;
-        }
-    }
+    $flipped = array_flip($specs);
+    $matched = array_intersect_key($eraIndex, $flipped);
+    $last = $matched === [] ? -1 : max($matched);
     $groups[$last][] = $element;
 }
 
@@ -96,24 +90,29 @@ foreach ($groups as $lastIndex => $elements) {
         }
 
         $lastAvailableIndex = $lastIndex + 1;
-        if (isset($eraOrder[$lastAvailableIndex]) === false) {
+        $deprecatedIn = $eraOrder[$lastAvailableIndex] ?? null;
+        if (is_string($deprecatedIn) === false) {
             fwrite(STDERR, "Could not get last spec available for last index: {$lastIndex}\n");
             exit(1);
         }
 
         $lines[] = sprintf(
             ' * Deprecated in %s; last available in %s:',
-            $eraOrder[$lastAvailableIndex],
+            $deprecatedIn,
             implode(', ', $lastAvailable),
         );
     }
-    foreach ($elements as $element) {
-        $lines[] = sprintf(
-            ' * @method static static %s(string|\Stringable ...$content)',
-            $element
-        );
 
-    }
+    array_push(
+        $lines,
+        ...array_map(
+            static fn(string $element): string => sprintf(
+                ' * @method static static %s(string|\Stringable ...$content)',
+                $element
+            ),
+            $elements
+        )
+    );
 }
 $lines[] = ' */';
 
