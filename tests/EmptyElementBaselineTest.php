@@ -14,7 +14,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class EmptyElementBaselineTest extends TestCase
 {
     #[Test]
-    public function has_correct_selfclosing_string(): void // phpcs:ignore
+    public function has_correct_selfclosing_string(): void
     {
         $expected = <<<html
             <img>

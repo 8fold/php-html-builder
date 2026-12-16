@@ -16,7 +16,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class HiddenTest extends TestCase
 {
     #[Test]
-    public function can_set_value(): void // phpcs:ignore
+    public function can_set_value(): void
     {
         $expected = <<<html
         <input name="test" type="hidden" value="something important">

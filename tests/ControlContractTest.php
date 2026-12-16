@@ -55,17 +55,6 @@ final class ControlContractTest extends TestCase
         foreach ($modes as $mode) {
             yield from self::valueCasesForMode($mode, $cases, $guidances, $declarations);
         }
-
-        // foreach ($modes as $mode) {
-        //     foreach ($cases as $case => $value) {
-        //         foreach ($guidances as $guidance => $warning) {
-        //             foreach ($declarations as $declaration => $properties) {
-        //                 yield "$mode: $case, $guidance, $declaration" =>
-        //                     [$mode, $value, $warning, $properties];
-        //             }
-        //         }
-        //     }
-        // }
     }
 
     /**
@@ -179,8 +168,8 @@ final class ControlContractTest extends TestCase
         ?string $id
     ): void {
         $control = match ($mode) { // @phpstan-ignore match.unhandled
-            'text' => TextInput::create('Field', 'field'),
-            'email' => EmailInput::create('Field', 'field'),
+            'text'     => TextInput::create('Field', 'field'),
+            'email'    => EmailInput::create('Field', 'field'),
             'password' => Password::create('Field', 'field'),
             'textarea' => TextArea::create('Field', 'field'),
             'dropdown' => Select::create('Field', 'field', ['a' => 'A']),

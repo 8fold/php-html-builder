@@ -15,7 +15,7 @@ use Eightfold\EfqsContracts\SubclassRationale;
 final class ElementBaselineTest extends TestCase
 {
     #[Test]
-    public function can_have_empty_props(): void // phpcs:ignore
+    public function can_have_empty_props(): void
     {
         $expected = <<<html
         <a>link</a>
@@ -27,7 +27,7 @@ final class ElementBaselineTest extends TestCase
     }
 
     #[Test]
-    public function has_ordered_properties(): void // phpcs:ignore
+    public function has_ordered_properties(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -47,7 +47,7 @@ final class ElementBaselineTest extends TestCase
     }
 
     #[Test]
-    public function has_correct_selfclosing_string(): void // phpcs:ignore
+    public function has_correct_selfclosing_string(): void
     {
         $expected = <<<html
             <img>

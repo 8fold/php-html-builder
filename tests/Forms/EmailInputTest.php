@@ -21,7 +21,7 @@ final class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_custom_id(): void // phpcs:ignore
+    public function can_set_custom_id(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -48,7 +48,7 @@ final class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_value(): void // phpcs:ignore
+    public function can_set_value(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -71,7 +71,7 @@ final class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_warning_message(): void // phpcs:ignore
+    public function can_set_warning_message(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -95,7 +95,7 @@ final class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function is_expected_base(): void // phpcs:ignore
+    public function is_expected_base(): void
     {
         $html = <<<html
         <div>

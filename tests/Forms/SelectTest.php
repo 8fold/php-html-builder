@@ -100,7 +100,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function ticket_36(): void // phpcs: ignore
+    public function ticket_36(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -132,7 +132,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function can_be_multiple(): void // phpcs: ignore
+    public function can_be_multiple(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -167,7 +167,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function warning_message_can_be_property_interface(): void // phpcs: ignore
+    public function warning_message_can_be_property_interface(): void
     {
         $html = <<<html
         <div>
@@ -200,7 +200,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function warning_message_can_be_string(): void // phpcs: ignore
+    public function warning_message_can_be_string(): void
     {
         $html = <<<html
         <div>
@@ -229,7 +229,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function can_add_props_to_label(): void // phpcs: ignore
+    public function can_add_props_to_label(): void
     {
         $html = <<<html
         <div>
@@ -310,7 +310,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function can_be_checkboxes(): void // phpcs: ignore
+    public function can_be_checkboxes(): void
     {
         $html = <<<html
         <fieldset>
@@ -342,7 +342,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function can_be_radio_buttons(): void // phpcs: ignore
+    public function can_be_radio_buttons(): void
     {
         $html = <<<html
         <fieldset>
@@ -369,7 +369,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function dropdown_mode_is_explicit(): void // phpcs: ignore
+    public function dropdown_mode_is_explicit(): void
     {
         $html = <<<html
         <div>
@@ -394,7 +394,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function checkbox_mode_is_explicit(): void // phpcs: ignore
+    public function checkbox_mode_is_explicit(): void
     {
         $html = <<<html
         <fieldset>
@@ -421,7 +421,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function can_add_properties_to_wrapper(): void // phpcs: ignore
+    public function can_add_properties_to_wrapper(): void
     {
         $html = <<<html
         <div id="some-id" class="some-token">
@@ -446,7 +446,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function can_preselect_option(): void // phpcs:ignore
+    public function can_preselect_option(): void
     {
         $html = <<<html
         <div>
@@ -474,7 +474,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function is_expected_base(): void // phpcs:ignore
+    public function is_expected_base(): void
     {
         $html = <<<html
         <div>
@@ -499,7 +499,7 @@ final class SelectTest extends TestCase
     }
 
     #[Test]
-    public function error_is_selected_value_always_string(): void // phpcs:ignore
+    public function error_is_selected_value_always_string(): void
     {
         $html = <<<html
         <div>

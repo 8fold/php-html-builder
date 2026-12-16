@@ -21,7 +21,7 @@ final class TextInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_custom_id(): void // phpcs:ignore
+    public function can_set_custom_id(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -48,7 +48,7 @@ final class TextInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_value(): void // phpcs:ignore
+    public function can_set_value(): void
     {
         $html = <<<html
         <div>
@@ -69,7 +69,7 @@ final class TextInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_warning_message(): void // phpcs:ignore
+    public function can_set_warning_message(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -93,7 +93,7 @@ final class TextInputTest extends TestCase
     }
 
     #[Test]
-    public function is_expected_base(): void // phpcs:ignore
+    public function is_expected_base(): void
     {
         $expected = <<<html
         <div><label for="text">Text</label><input id="text" name="text" type="text"></div>

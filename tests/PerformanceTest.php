@@ -48,7 +48,7 @@ final class PerformanceTest extends TestCase
     }
 
     #[Test]
-    public function document_is_speedy(): void // phpcs:ignore
+    public function document_is_speedy(): void
     {
         $start = hrtime(true);
 
@@ -69,7 +69,7 @@ final class PerformanceTest extends TestCase
     }
 
     #[Test]
-    public function document_is_small(): void // phpcs:ignore
+    public function document_is_small(): void
     {
         $start = memory_get_usage();
 

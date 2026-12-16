@@ -19,7 +19,7 @@ final class PasswordTest extends TestCase
     }
 
     #[Test]
-    public function can_set_warning_message(): void // phpcs:ignore
+    public function can_set_warning_message(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -43,7 +43,7 @@ final class PasswordTest extends TestCase
     }
 
     #[Test]
-    public function can_change_autocomplete(): void // phpcs:ignore
+    public function can_change_autocomplete(): void
     {
         $html = <<<html
         <div>
@@ -95,7 +95,7 @@ final class PasswordTest extends TestCase
     }
 
     #[Test]
-    public function is_expected_base(): void // phpcs:ignore
+    public function is_expected_base(): void
     {
         $html = <<<html
         <div>
