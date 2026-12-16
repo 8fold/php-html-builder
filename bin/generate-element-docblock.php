@@ -90,15 +90,17 @@ foreach ($groups as $lastIndex => $elements) {
         }
 
         $lastAvailableIndex = $lastIndex + 1;
-        $deprecatedIn = $eraOrder[$lastAvailableIndex] ?? null;
-        if (is_string($deprecatedIn) === false) {
+        if (
+            array_key_exists($lastAvailableIndex, $eraOrder) === false
+            or is_string($eraOrder[$lastAvailableIndex]) === false
+        ) {
             fwrite(STDERR, "Could not get last spec available for last index: {$lastIndex}\n");
             exit(1);
         }
 
         $lines[] = sprintf(
             ' * Deprecated in %s; last available in %s:',
-            $deprecatedIn,
+            $eraOrder[$lastAvailableIndex],
             implode(', ', $lastAvailable),
         );
     }
