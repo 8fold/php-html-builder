@@ -17,7 +17,7 @@ declare(strict_types=1);
  *    (default: https://raw.githubusercontent.com/w3c/elements-of-html/master/elements.json)
  */
 
-require_once __DIR__ . 'functions.php';
+require_once __DIR__ . '/functions.php';
 
 $source = $argv[2] ??
     'https://raw.githubusercontent.com/w3c/elements-of-html/master/elements.json';

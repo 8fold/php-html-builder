@@ -16,9 +16,70 @@ parameters:
         - tests
     excludePaths:
         - */vendor/*
+    treatPhpDocTypesAsCertain: false # docs can be wrong, but not sure impact
     checkClassCaseSensitivity: true
     checkInternalClassCaseSensitivity: true
     checkMissingOverridePropertyAttribute: true
     reportNonIntStringArrayKey: true
     strictRules:
-        allRules: true
+        allRules: false
+        disallowedLooseComparison: true
+        booleansInLoopConditions: true
+        requireParentConstructorCall: true
+        disallowedBacktick: true
+        overwriteVariablesWithLoop: true
+        closureUsesThis: true
+        matchingInheritedMethodNames: true
+        dynamicCallOnStaticMethod: true
+        switchConditionsMatchingType: true
+        strictArrayFilter: true
+        illegalConstructorMethodCall: true
+        booleansInConditions: true
+        uselessCast: true
+        disallowedEmpty: true
+        disallowedImplicitArrayCreation: true
+        disallowedShortTernary: true
+        numericOperandsInArithmeticOperators: true
+        strictFunctionCalls: true
+        noVariableVariables: true
+    # bleedingEdge (included above) turns on the rules that will become
+    # defaults in the next PHPStan major. Each is listed here as false so it
+    # can be enabled one at a time with its fixes; the master bleedingEdge
+    # toggle stays on so new rules surface as the package updates.
+    # skipCheckGenericClasses! is a replace-mode list, not a boolean, and is
+    # left to the include's own (empty) value.
+    featureToggles:
+        checkNonStringableDynamicAccess: true
+        checkParameterCastableToNumberFunctions: true
+        stricterFunctionMap: true
+        reportPreciseLineForUnusedFunctionParameter: true
+        checkPrintfParameterTypes: true
+        internalTag: false
+        newStaticInAbstractClassStaticMethod: false
+        checkExtensionsForComparisonOperators: true
+        checkGenericIterableClasses: true
+        reportTooWideBool: true
+        rawMessageInBaseline: true
+        reportNestedTooWideType: false
+        assignToByRefForeachExpr: true
+        curlSetOptArrayTypes: true
+        magicDirInInclude: true
+        checkDateIntervalConstructor: true
+        reportMethodPurityOverride: true
+        checkDynamicConstantNameValues: true
+        unusedLabel: true
+        newOnNonObject: true
+        unnecessaryNullCoalesce: true
+        finiteTypesInHaystack: true
+        switchConditionAlwaysFalse: true
+        checkImportedClassNameCase: true
+        sortWithoutEffect: true
+        unresolvedTemplateArguments: true
+        closureSignaturesFromUsages: true
+        staticVariablesFromUsages: true
+        backedEnumFromParameterType: true
+        unusedVariable: true
+        unusedParameters: true
+        reuseCollectedDataRuleErrors: true
+        checkWholePhpVersionRange: true
+        replaceCountMismatch: true

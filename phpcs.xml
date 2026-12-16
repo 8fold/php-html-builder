@@ -12,6 +12,23 @@
     <file>src</file>
     <file>tests</file>
 
+    <!-- 8fold Quality Suite sniffs (not a phpcodesniffer-standard package, so the path is explicit) -->
+    <config name="installed_paths" value="vendor/8fold/php-efqs-rules/phpcs"/>
+    <rule ref="EfqsPHPCS.Methods.MagicMethodsMustNotBeCalledDirectly"/>
+    <!-- <rule ref="EfqsPHPCS.Files.FilesMustImportClassNames"/> -->
+    <rule ref="EfqsPHPCS.Files.FilesMustNotGroupImportedClassNames"/>
+    <rule ref="EfqsPHPCS.Classes.ClassNameStringsMustUseClassConstants"/>
+    <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInConditionals"/>
+    <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInSwitchOrMatch"/>
+    <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeNested"/>
+    <rule ref="EfqsPHPCS.ControlStructures.LoopsShouldNotBeDeclaredInsideClosures"/>
+    <!-- <rule ref="EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested"/> -->
+    <rule ref="EfqsPHPCS.ControlStructures.LoopsMustBeDeclaredOnOneLine"/>
+    <rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
+    <!-- <rule ref="EfqsPHPCS.Classes.ConcreteClassesMustBeFinal"/> -->
+    <rule ref="EfqsPHPCS.Classes.AbstractClassesMustDeclareRationale"/>
+    <!-- <rule ref="EfqsPHPCS.Classes.SubclassesMustDeclareRationale"/> -->
+
     <!-- PSR-12 Base Standard -->
     <rule ref="PSR12">
         <!-- 8fold prefers one empty line before the closing of most control structures -->

@@ -18,7 +18,7 @@ class Favicons implements Stringable
 {
     private string $appName = '';
 
-    private bool $metroUsesWhite;
+    private bool $metroUsesWhite = false;
 
     private FaviconMetroColors|string $metroTileColor = FaviconMetroColors::DarkOrange;
 
@@ -73,10 +73,7 @@ class Favicons implements Stringable
         bool $useWhite = false
     ): self {
         $this->metroTileColor = $tileColor;
-
-        if ($useWhite !== false) {
-            $this->metroUsesWhite = $useWhite;
-        }
+        $this->metroUsesWhite = $useWhite;
 
         return $this;
     }
@@ -91,9 +88,6 @@ class Favicons implements Stringable
 
     private function metroUsesWhite(): bool
     {
-        if (isset($this->metroUsesWhite) === false) {
-            return false;
-        }
         return $this->metroUsesWhite;
     }
 
