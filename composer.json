@@ -27,7 +27,8 @@
   },
   "repositories": [],
   "require": {
-    "php": "^8.4.1"
+    "php": "^8.4.1",
+    "8fold/efqs-agents": "^0.7.2"
   },
   "require-dev": {
     "8fold/php-efqs-rules": "^0.7.2",
