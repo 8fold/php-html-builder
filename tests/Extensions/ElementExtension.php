@@ -6,6 +6,9 @@ namespace Eightfold\HtmlBuilder\Tests\Extensions;
 
 use Eightfold\HtmlBuilder\Element as HTMLElement;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 class ElementExtension extends HTMLElement
 {
     /**

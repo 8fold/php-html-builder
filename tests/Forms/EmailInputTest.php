@@ -10,6 +10,9 @@ use Eightfold\HtmlBuilder\Forms\EmailInput;
 
 use Eightfold\HtmlBuilder\Element;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 class EmailInputTest extends TestCase
 {
     private static function collapsedHtml(string $html): string

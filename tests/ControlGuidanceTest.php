@@ -21,6 +21,9 @@ use Eightfold\HtmlBuilder\Forms\TextArea;
 use Eightfold\HtmlBuilder\Forms\TextInput;
 use Eightfold\HtmlBuilder\PropertyInterface;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class ControlGuidanceTest extends TestCase
 {
     /** @return iterable<string, array{string}> */

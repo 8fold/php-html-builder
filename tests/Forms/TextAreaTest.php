@@ -12,6 +12,9 @@ use PHPUnit\Framework\TestCase;
 
 use Eightfold\HtmlBuilder\Forms\TextArea;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class TextAreaTest extends TestCase
 {
     /** @return iterable<string, array{string}> */

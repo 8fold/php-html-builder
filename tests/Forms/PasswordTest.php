@@ -8,6 +8,9 @@ use PHPUnit\Framework\TestCase;
 
 use Eightfold\HtmlBuilder\Forms\Password;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 class PasswordTest extends TestCase
 {
     private static function collapsedHtml(string $html): string

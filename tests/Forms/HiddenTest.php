@@ -10,6 +10,9 @@ use Eightfold\HtmlBuilder\Forms\Hidden;
 
 use Eightfold\HtmlBuilder\Element;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 class HiddenTest extends TestCase
 {
     #[Test]

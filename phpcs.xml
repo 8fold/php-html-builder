@@ -27,7 +27,7 @@
     <rule ref="EfqsPHPCS.Operators.LogicalOperandsMustBeInParentheses"/>
     <!-- <rule ref="EfqsPHPCS.Classes.ConcreteClassesMustBeFinal"/> -->
     <rule ref="EfqsPHPCS.Classes.AbstractClassesMustDeclareRationale"/>
-    <!-- <rule ref="EfqsPHPCS.Classes.SubclassesMustDeclareRationale"/> -->
+    <rule ref="EfqsPHPCS.Classes.SubclassesMustDeclareRationale"/>
 
     <!-- PSR-12 Base Standard -->
     <rule ref="PSR12">

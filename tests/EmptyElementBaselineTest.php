@@ -8,6 +8,9 @@ use PHPUnit\Framework\TestCase;
 
 use Eightfold\HtmlBuilder\EmptyElement;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 class EmptyElementBaselineTest extends TestCase
 {
     #[Test]

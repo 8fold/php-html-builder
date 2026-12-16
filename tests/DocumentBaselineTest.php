@@ -13,6 +13,9 @@ use Eightfold\HtmlBuilder\EmptyElement;
 
 use Eightfold\HtmlBuilder\Components\PageTitle;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 class DocumentBaselineTest extends TestCase
 {
     #[Test]
