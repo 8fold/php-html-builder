@@ -15,7 +15,7 @@
     <!-- 8fold Quality Suite sniffs (not a phpcodesniffer-standard package, so the path is explicit) -->
     <config name="installed_paths" value="vendor/8fold/php-efqs-rules/phpcs"/>
     <rule ref="EfqsPHPCS.Methods.MagicMethodsMustNotBeCalledDirectly"/>
-    <!-- <rule ref="EfqsPHPCS.Files.FilesMustImportClassNames"/> -->
+    <rule ref="EfqsPHPCS.Files.FilesMustImportClassNames"/>
     <rule ref="EfqsPHPCS.Files.FilesMustNotGroupImportedClassNames"/>
     <rule ref="EfqsPHPCS.Classes.ClassNameStringsMustUseClassConstants"/>
     <rule ref="EfqsPHPCS.Operators.TernaryOperatorsMustNotBeInConditionals"/>
