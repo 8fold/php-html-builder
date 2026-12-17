@@ -28,7 +28,7 @@ Warning: Users of this library are responsible for sanitizing content.
 
 HTML Builder quickly outputs HTML strings with consistent ordering of attributes for elements.
 
-The default order is in the [`Element`](https://github.com/8fold/php-html-builder/blob/main/src/Element.php) class. If you prefer a different ordering, you can extend and override the ‘Element’ class and ordering constant.
+The default order is in the [`Element`](https://github.com/8fold/php-html-builder/blob/main/src/Element.php) class. If you prefer a different ordering, you can use the ‘Element’ class as a reference to create your own variant.
 
 ### `Element`
 
