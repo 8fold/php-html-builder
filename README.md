@@ -15,6 +15,7 @@ Warning: Users of this library are responsible for sanitizing content.
 - [Compatibility](#compatibility)⁣
 - [Performance](#performance)⁣
 - Migrating (`docs/`)
+  - 5.x to 6.x: `Element` no longer extensible 
   - [5.0 to 5.1](https://github.com/8fold/php-html-builder/blob/main/docs/migrating-from-050000-050100.md)
   - [4.x to 5.0](https://github.com/8fold/php-html-builder/blob/main/docs/migrating-from-04x-050000.md)⁣
 - [Details](#details)
@@ -68,13 +69,13 @@ Output:
 
 ### `EmptyElement`
 
-The [`EmptyElement`](https://github.com/8fold/php-html-builder/blob/main/src/EmptyElement.php) class was introduced in the 5.1 release and is designed to mirror the input shorthand of HTML those elements compared to using the `Element` class to do the same.
+The [`EmptyElement`](https://github.com/8fold/php-html-builder/blob/main/src/EmptyElement.php) class was introduced in the 5.1 release and is designed to mirror the input shorthand of empty HTML elements compared to using the `Element` class to do the same.
 
 ```php
 use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 
-// empty element use Element
+// empty element using Element
 Element::img()->omitEndTag()->props('src /path/to/image.png');
 ```
 
@@ -94,7 +95,7 @@ EmptyElement::img('src /path/to/image.png');
 
 ### `Document`
 
-The [`Document`](https://github.com/8fold/php-html-builder/blob/main/src/Document.php) class gives you to generate a complete HTML document entirely in PHP.
+The [`Document`](https://github.com/8fold/php-html-builder/blob/main/src/Document.php) class gives you a way to generate a complete HTML document entirely in PHP.
 
 ```php
 use Eightfold\HtmlBuilder\Document;
@@ -132,7 +133,7 @@ Output:
 </html>
 ```
 
-Further examples are in the [`tests`](https://github.com/8fold/php-html-builder/tree/main/tests) folder with an example extension.
+Further examples are in the [`tests`](https://github.com/8fold/php-html-builder/tree/main/tests) folder.
 
 ### `Comment`
 
@@ -175,7 +176,7 @@ Output (human-readable):
 
 `Element` arranges all properties that are not in the ordered list alphabetically after the ordered properties.
 
-Properties with same name and value are presumed to be boolean properties (`required`), and will placed at the end of the element.
+Properties with same name and value are presumed to be boolean properties (`required`), and are placed at the end of the element.
 
 ```php
 use Eightfold\HtmlBuilder\EmptyElement;
@@ -188,7 +189,7 @@ Output:
 <input required>
 ```
 
-Properties me be added individually to facilitate dynamic construction.
+Properties may be added individually to facilitate dynamic construction.
 
 ```php
 use Eightfold\HtmlBuild\Element;
