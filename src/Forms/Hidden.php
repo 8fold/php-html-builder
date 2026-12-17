@@ -29,13 +29,13 @@ final class Hidden implements PropertyInterface
     ) {
     }
 
-    public function props(string ...$properties): static
+    public function props(string ...$properties): self
     {
         $this->inputProperties = array_values($properties);
         return $this;
     }
 
-    public function prop(string $prop): static
+    public function prop(string $prop): self
     {
         $this->inputProperties[] = $prop;
         return $this;

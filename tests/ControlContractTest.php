@@ -155,7 +155,7 @@ final class ControlContractTest extends TestCase
         $cases = ['default' => null, 'overridden' => 'custom-field'];
         foreach ($modes as $mode) {
             // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested -- small 2D data-provider grid is clearest inline
-            foreach ($cases as $case => $id) {
+            foreach ($cases as $case => $id) { // @phpstan-ignore efqs.loopsShouldNotBeNested
                 yield "$mode: $case ID" => [$mode, $id];
             }
         }

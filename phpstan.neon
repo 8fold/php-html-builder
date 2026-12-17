@@ -8,6 +8,23 @@ includes:
     - vendor/spaze/phpstan-disallowed-calls/disallowed-dangerous-calls.neon
     - vendor/spaze/phpstan-disallowed-calls/disallowed-execution-calls.neon
 
+rules:
+    - Eightfold\EfqsRules\MagicMethodsMustNotBeCalledDirectly\PHPStanRule
+    - Eightfold\EfqsRules\FilesMustImportClassNames\PHPStanRule
+    - Eightfold\EfqsRules\FilesMustNotGroupImportedClassNames\PHPStanRule
+    - Eightfold\EfqsRules\ClassNameStringsMustUseClassConstants\PHPStanRule
+    - Eightfold\EfqsRules\TernaryOperatorsMustNotBeInConditionals\PHPStanRule
+    - Eightfold\EfqsRules\TernaryOperatorsMustNotBeInSwitchOrMatch\PHPStanRule
+    - Eightfold\EfqsRules\TernaryOperatorsMustNotBeNested\PHPStanRule
+    - Eightfold\EfqsRules\LoopsShouldNotBeDeclaredInsideClosures\PHPStanRule
+    - Eightfold\EfqsRules\LoopsShouldNotBeNested\PHPStanRule
+    - Eightfold\EfqsRules\LoopsMustBeDeclaredOnOneLine\PHPStanRule
+    - Eightfold\EfqsRules\LogicalOperandsMustBeInParentheses\PHPStanRule
+    - Eightfold\EfqsRules\OverriddenMethodsMustDeclareOverride\PHPStanRule
+    - Eightfold\EfqsRules\ConcreteClassesMustBeFinal\PHPStanRule
+    - Eightfold\EfqsRules\AbstractClassesMustDeclareRationale\PHPStanRule
+    - Eightfold\EfqsRules\SubclassesMustDeclareRationale\PHPStanRule
+
 parameters:
     level: 10
     paths:
