@@ -13,10 +13,13 @@ use Eightfold\HtmlBuilder\EmptyElement;
 
 use Eightfold\HtmlBuilder\Components\PageTitle;
 
-class DocumentBaselineTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class DocumentBaselineTest extends TestCase
 {
     #[Test]
-    public function adding_lang_to_html_props_overrides_create(): void // phpcs:ignore
+    public function adding_lang_to_html_props_overrides_create(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -37,7 +40,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function can_add_properties_to_html_element(): void // phpcs:ignore
+    public function can_add_properties_to_html_element(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -57,7 +60,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function can_add_properties_to_body_element(): void // phpcs:ignore
+    public function can_add_properties_to_body_element(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -77,7 +80,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function can_use_page_title(): void // phpcs:ignore
+    public function can_use_page_title(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -97,7 +100,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function is_stringable(): void // phpcs:ignore
+    public function is_stringable(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -117,7 +120,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function can_have_body(): void // phpcs:ignore
+    public function can_have_body(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -137,7 +140,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function can_have_head(): void // phpcs:ignore
+    public function can_have_head(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -155,7 +158,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function can_change_lang_and_char_set(): void // phpcs:ignore
+    public function can_change_lang_and_char_set(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -170,7 +173,7 @@ class DocumentBaselineTest extends TestCase
     }
 
     #[Test]
-    public function has_baseline(): void // phpcs:ignore
+    public function has_baseline(): void
     {
         // phpcs:disable
         $expected = <<<html

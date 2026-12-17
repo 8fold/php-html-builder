@@ -10,7 +10,9 @@ use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 use Eightfold\HtmlBuilder\PropertyInterface;
 
-class EmailInput implements Stringable
+use Eightfold\HtmlBuilder\Forms\ControlProperties;
+
+final class EmailInput implements Stringable
 {
     private string $id;
 

@@ -29,20 +29,20 @@ use Stringable;
  * @method static static track(string ...$properties)
  * @method static static wbr(string ...$properties)
  */
-class EmptyElement implements PropertyInterface
+final class EmptyElement implements PropertyInterface
 {
-    public static function create(string $name, string ...$properties): static
+    public static function create(string $name, string ...$properties): self
     {
         $properties = array_values($properties);
-        return new static($name, $properties);
+        return new self($name, $properties);
     }
 
     /**
      * @param  list<string>  $properties
      */
-    public static function __callStatic(string $name, array $properties = []): static
+    public static function __callStatic(string $name, array $properties = []): self
     {
-        return new static($name, $properties);
+        return new self($name, $properties);
     }
 
     /**
@@ -54,13 +54,13 @@ class EmptyElement implements PropertyInterface
     ) {
     }
 
-    public function props(string ...$properties): static
+    public function props(string ...$properties): self
     {
         $this->properties = array_values($properties);
         return $this;
     }
 
-    public function prop(string $prop): static
+    public function prop(string $prop): self
     {
         $this->properties[] = $prop;
         return $this;

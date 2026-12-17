@@ -12,7 +12,10 @@ use Eightfold\HtmlBuilder\Document;
 use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\Comment;
 
-class PerformanceTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class PerformanceTest extends TestCase
 {
     /**
      * @return list<Element|Comment> [description]
@@ -45,7 +48,7 @@ class PerformanceTest extends TestCase
     }
 
     #[Test]
-    public function document_is_speedy(): void // phpcs:ignore
+    public function document_is_speedy(): void
     {
         $start = hrtime(true);
 
@@ -66,7 +69,7 @@ class PerformanceTest extends TestCase
     }
 
     #[Test]
-    public function document_is_small(): void // phpcs:ignore
+    public function document_is_small(): void
     {
         $start = memory_get_usage();
 

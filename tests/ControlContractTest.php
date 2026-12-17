@@ -8,6 +8,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
+use Generator;
+
 use Dom\Element as DomElement;
 use Dom\HTMLDocument;
 use Dom\XPath;
@@ -19,42 +21,90 @@ use Eightfold\HtmlBuilder\Forms\Select;
 use Eightfold\HtmlBuilder\Forms\TextArea;
 use Eightfold\HtmlBuilder\Forms\TextInput;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class ControlContractTest extends TestCase
 {
     /** @return iterable<string, array{string, string, string, list<string>}> */
     public static function valueCases(): iterable
     {
         $modes = ['text', 'email'];
+        $cases = [
+            'empty' => '',
+            'nonempty' => 'current@example.com',
+            'zero' => '0'
+        ];
+        $guidances = [
+            'no warning' => '',
+            'warning' => 'Check the value.'
+        ];
+        $declarations = [
+            'single' => ['value stale@example.com'],
+            'repeated' => [
+                'value first@example.com',
+                'value second@example.com', 'value '
+            ],
+            'mixed case' => [
+                'VALUE stale@example.com',
+                'Value another@example.com'
+            ],
+            'bare' => ['value', 'value stale@example.com']
+        ];
+
         foreach ($modes as $mode) {
-            $cases = [
-                'empty' => '',
-                'nonempty' => 'current@example.com',
-                'zero' => '0'
-            ];
-            foreach ($cases as $case => $value) {
-                $guidances = [
-                    'no warning' => '',
-                    'warning' => 'Check the value.'
-                ];
-                foreach ($guidances as $guidance => $warning) {
-                    $declarations = [
-                        'single' => ['value stale@example.com'],
-                        'repeated' => [
-                            'value first@example.com',
-                            'value second@example.com', 'value '
-                        ],
-                        'mixed case' => [
-                            'VALUE stale@example.com',
-                            'Value another@example.com'
-                        ],
-                        'bare' => ['value', 'value stale@example.com']
-                    ];
-                    foreach ($declarations as $declaration => $properties) {
-                        yield "$mode: $case, $guidance, $declaration" =>
-                            [$mode, $value, $warning, $properties];
-                    }
-                }
-            }
+            yield from self::valueCasesForMode($mode, $cases, $guidances, $declarations);
+        }
+    }
+
+    /**
+     * @param  array<string, string>  $cases
+     * @param  array<string, string>  $guidances
+     * @param  array<string, list<string>>  $declarations
+     * @return iterable<string, array{string, string, string, list<string>}>
+     */
+    private static function valueCasesForMode(
+        string $mode,
+        array $cases,
+        array $guidances,
+        array $declarations
+    ): iterable {
+        foreach ($cases as $case => $value) {
+            yield from self::valueCasesForCase($mode, $case, $value, $guidances, $declarations);
+        }
+    }
+
+    /**
+     * @param  array<string, string>  $guidances
+     * @param  array<string, list<string>>  $declarations
+     * @return iterable<string, array{string, string, string, list<string>}>
+     */
+    private static function valueCasesForCase(
+        string $mode,
+        string $case,
+        string $value,
+        array $guidances,
+        array $declarations
+    ): iterable {
+        foreach ($guidances as $guidance => $warning) {
+            yield from self::valueCasesForGuidance($mode, $case, $value, $guidance, $warning, $declarations);
+        }
+    }
+
+    /**
+     * @param  array<string, list<string>>  $declarations
+     * @return iterable<string, array{string, string, string, list<string>}>
+     */
+    private static function valueCasesForGuidance(
+        string $mode,
+        string $case,
+        string $value,
+        string $guidance,
+        string $warning,
+        array $declarations
+    ): iterable {
+        foreach ($declarations as $declaration => $properties) {
+            yield "$mode: $case, $guidance, $declaration" => [$mode, $value, $warning, $properties];
         }
     }
 
@@ -101,8 +151,11 @@ final class ControlContractTest extends TestCase
     /** @return iterable<string, array{string, ?string}> */
     public static function labelCases(): iterable
     {
-        foreach (['text', 'email', 'password', 'textarea', 'dropdown', 'multiple'] as $mode) {
-            foreach (['default' => null, 'overridden' => 'custom-field'] as $case => $id) {
+        $modes = ['text', 'email', 'password', 'textarea', 'dropdown', 'multiple'];
+        $cases = ['default' => null, 'overridden' => 'custom-field'];
+        foreach ($modes as $mode) {
+            // phpcs:ignore EfqsPHPCS.ControlStructures.LoopsShouldNotBeNested -- small 2D data-provider grid is clearest inline
+            foreach ($cases as $case => $id) { // @phpstan-ignore efqs.loopsShouldNotBeNested
                 yield "$mode: $case ID" => [$mode, $id];
             }
         }
@@ -115,8 +168,8 @@ final class ControlContractTest extends TestCase
         ?string $id
     ): void {
         $control = match ($mode) { // @phpstan-ignore match.unhandled
-            'text' => TextInput::create('Field', 'field'),
-            'email' => EmailInput::create('Field', 'field'),
+            'text'     => TextInput::create('Field', 'field'),
+            'email'    => EmailInput::create('Field', 'field'),
             'password' => Password::create('Field', 'field'),
             'textarea' => TextArea::create('Field', 'field'),
             'dropdown' => Select::create('Field', 'field', ['a' => 'A']),

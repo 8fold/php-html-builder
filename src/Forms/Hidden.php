@@ -9,7 +9,7 @@ use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 use Eightfold\HtmlBuilder\PropertyInterface;
 
-class Hidden implements PropertyInterface
+final class Hidden implements PropertyInterface
 {
     /**
      * @var list<string>
@@ -29,13 +29,13 @@ class Hidden implements PropertyInterface
     ) {
     }
 
-    public function props(string ...$properties): static
+    public function props(string ...$properties): self
     {
         $this->inputProperties = array_values($properties);
         return $this;
     }
 
-    public function prop(string $prop): static
+    public function prop(string $prop): self
     {
         $this->inputProperties[] = $prop;
         return $this;

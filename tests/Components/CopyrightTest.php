@@ -8,7 +8,10 @@ use PHPUnit\Framework\TestCase;
 
 use Eightfold\HtmlBuilder\Components\Copyright;
 
-class CopyrightTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class CopyrightTest extends TestCase
 {
     #[Test]
     public function can_use_default(): void

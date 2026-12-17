@@ -4,11 +4,14 @@ declare(strict_types=1);
 namespace Eightfold\HtmlBuilder\Forms;
 
 use Stringable;
+use Deprecated;
 
 use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\PropertyInterface;
 
-class TextArea implements Stringable
+use Eightfold\HtmlBuilder\Forms\ControlProperties;
+
+final class TextArea implements Stringable
 {
     private string $id;
 
@@ -68,7 +71,7 @@ class TextArea implements Stringable
         return $this;
     }
 
-    #[\Deprecated(message: 'Use containerProps() instead.', since: '5.0')]
+    #[Deprecated(message: 'Use containerProps() instead.', since: '5.0')]
     public function wrapperProps(string ...$properties): self
     {
         return $this->containerProps(...$properties);

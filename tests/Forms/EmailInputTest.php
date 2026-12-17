@@ -10,7 +10,10 @@ use Eightfold\HtmlBuilder\Forms\EmailInput;
 
 use Eightfold\HtmlBuilder\Element;
 
-class EmailInputTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class EmailInputTest extends TestCase
 {
     private static function collapsedHtml(string $html): string
     {
@@ -18,7 +21,7 @@ class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_custom_id(): void // phpcs:ignore
+    public function can_set_custom_id(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -45,7 +48,7 @@ class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_value(): void // phpcs:ignore
+    public function can_set_value(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -68,7 +71,7 @@ class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function can_set_warning_message(): void // phpcs:ignore
+    public function can_set_warning_message(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -92,7 +95,7 @@ class EmailInputTest extends TestCase
     }
 
     #[Test]
-    public function is_expected_base(): void // phpcs:ignore
+    public function is_expected_base(): void
     {
         $html = <<<html
         <div>

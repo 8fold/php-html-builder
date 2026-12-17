@@ -166,21 +166,21 @@ use Eightfold\HtmlBuilder\Properties;
  * @method static static rbc(string|\Stringable ...$content)
  * @method static static rtc(string|\Stringable ...$content)
  */
-class Element implements PropertyInterface
+final class Element implements PropertyInterface
 {
     public const ORDERED = Properties::ORDERED;
 
-    public static function create(string $name, string|Stringable ...$content): static
+    public static function create(string $name, string|Stringable ...$content): self
     {
-        return new static($name, $content);
+        return new self($name, $content);
     }
 
     /**
      * @param array<string|Stringable>  $content
      */
-    public static function __callStatic(string $name, array $content = []): static
+    public static function __callStatic(string $name, array $content = []): self
     {
-        return new static($name, $content);
+        return new self($name, $content);
     }
 
     /**
@@ -195,13 +195,13 @@ class Element implements PropertyInterface
     ) {
     }
 
-    public function props(string ...$properties): static
+    public function props(string ...$properties): self
     {
         $this->properties = array_values($properties);
         return $this;
     }
 
-    public function prop(string $prop): static
+    public function prop(string $prop): self
     {
         $this->properties[] = $prop;
         return $this;
@@ -239,7 +239,7 @@ class Element implements PropertyInterface
         return $this->omitEndTag ? '' : '</' . $this->name . '>';
     }
 
-    #[\Deprecated(message: 'Use Properties instead.', since: '5.2')]
+    #[Deprecated(message: 'Use Properties instead.', since: '5.2')]
     protected function propertiesString(): string
     {
         return Properties::compile($this->properties);

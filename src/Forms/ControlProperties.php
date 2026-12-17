@@ -18,20 +18,18 @@ final class ControlProperties
 
         $ariaProperty = 'aria-describedby ';
         foreach ($inputProperties as $property) {
-            if (str_starts_with($property, $ariaProperty)) {
-                $ids = preg_split(
-                    '/\s+/',
-                    trim(substr($property, strlen($ariaProperty)))
-                );
-
-                foreach ($ids === false ? [] : $ids as $id) {
-                    if ($id !== '') {
-                        $descriptionIds[] = $id;
-                    }
-                }
-            } else {
+            if (str_starts_with($property, $ariaProperty) === false) {
                 $properties[] = $property;
+                continue;
             }
+
+            $ids = preg_split(
+                '/\s+/',
+                trim(substr($property, strlen($ariaProperty))),
+                -1,
+                PREG_SPLIT_NO_EMPTY
+            );
+            $descriptionIds = [...$descriptionIds, ...($ids === false ? [] : $ids)];
         }
 
         $descriptionIds[] = $warningId;

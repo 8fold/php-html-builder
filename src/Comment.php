@@ -6,7 +6,7 @@ namespace Eightfold\HtmlBuilder;
 
 use Stringable;
 
-class Comment implements Stringable
+final class Comment implements Stringable
 {
     public static function create(string $content): static
     {

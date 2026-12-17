@@ -7,7 +7,7 @@ use Stringable;
 
 interface PropertyInterface extends Stringable
 {
-    public function props(string ...$properties): static;
+    public function props(string ...$properties): self;
 
-    public function prop(string $prop): static;
+    public function prop(string $prop): self;
 }

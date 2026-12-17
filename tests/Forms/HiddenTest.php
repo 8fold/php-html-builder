@@ -10,10 +10,13 @@ use Eightfold\HtmlBuilder\Forms\Hidden;
 
 use Eightfold\HtmlBuilder\Element;
 
-class HiddenTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class HiddenTest extends TestCase
 {
     #[Test]
-    public function can_set_value(): void // phpcs:ignore
+    public function can_set_value(): void
     {
         $expected = <<<html
         <input name="test" type="hidden" value="something important">

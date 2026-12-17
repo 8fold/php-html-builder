@@ -8,7 +8,10 @@ use PHPUnit\Framework\TestCase;
 
 use Eightfold\HtmlBuilder\Forms\Password;
 
-class PasswordTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class PasswordTest extends TestCase
 {
     private static function collapsedHtml(string $html): string
     {
@@ -16,7 +19,7 @@ class PasswordTest extends TestCase
     }
 
     #[Test]
-    public function can_set_warning_message(): void // phpcs:ignore
+    public function can_set_warning_message(): void
     {
         // phpcs:disable
         $html = <<<html
@@ -40,7 +43,7 @@ class PasswordTest extends TestCase
     }
 
     #[Test]
-    public function can_change_autocomplete(): void // phpcs:ignore
+    public function can_change_autocomplete(): void
     {
         $html = <<<html
         <div>
@@ -92,7 +95,7 @@ class PasswordTest extends TestCase
     }
 
     #[Test]
-    public function is_expected_base(): void // phpcs:ignore
+    public function is_expected_base(): void
     {
         $html = <<<html
         <div>

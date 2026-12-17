@@ -9,11 +9,13 @@ use PHPUnit\Framework\TestCase;
 use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 
+use Eightfold\EfqsContracts\SubclassRationale;
 
-class ElementBaselineTest extends TestCase
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class ElementBaselineTest extends TestCase
 {
     #[Test]
-    public function can_have_empty_props(): void // phpcs:ignore
+    public function can_have_empty_props(): void
     {
         $expected = <<<html
         <a>link</a>
@@ -25,7 +27,7 @@ class ElementBaselineTest extends TestCase
     }
 
     #[Test]
-    public function has_ordered_properties(): void // phpcs:ignore
+    public function has_ordered_properties(): void
     {
         // phpcs:disable
         $expected = <<<html
@@ -45,7 +47,7 @@ class ElementBaselineTest extends TestCase
     }
 
     #[Test]
-    public function has_correct_selfclosing_string(): void // phpcs:ignore
+    public function has_correct_selfclosing_string(): void
     {
         $expected = <<<html
             <img>

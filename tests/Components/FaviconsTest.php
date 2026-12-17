@@ -10,7 +10,10 @@ use Eightfold\HtmlBuilder\Components\Favicons;
 
 use Eightfold\HtmlBuilder\Components\FaviconMetroColors;
 
-class FaviconsTest extends TestCase
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
+final class FaviconsTest extends TestCase
 {
     #[Test]
     public function can_use_default(): void

@@ -8,7 +8,7 @@ use Stringable;
 use Eightfold\HtmlBuilder\Element;
 use Eightfold\HtmlBuilder\EmptyElement;
 
-class Document implements Stringable
+final class Document implements Stringable
 {
     /**
      * @var array<string>
@@ -34,8 +34,8 @@ class Document implements Stringable
         string|Stringable $title,
         string $lang = 'en',
         string $charset = 'utf-8'
-    ): Document {
-        return new static($title, $lang, $charset);
+    ): self {
+        return new self($title, $lang, $charset);
     }
 
     final private function __construct(
@@ -45,25 +45,25 @@ class Document implements Stringable
     ) {
     }
 
-    public function htmlProps(string ...$props): Document
+    public function htmlProps(string ...$props): self
     {
         $this->htmlProps = $props;
         return $this;
     }
 
-    public function head(string|Stringable ...$content): Document
+    public function head(string|Stringable ...$content): self
     {
         $this->head = $content;
         return $this;
     }
 
-    public function body(string|Stringable ...$content): Document
+    public function body(string|Stringable ...$content): self
     {
         $this->body = $content;
         return $this;
     }
 
-    public function bodyProps(string ...$props): Document
+    public function bodyProps(string ...$props): self
     {
         $this->bodyProps = $props;
         return $this;

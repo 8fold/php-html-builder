@@ -8,6 +8,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
+use Generator;
+
 use Dom\Element as DomElement;
 use Dom\HTMLDocument;
 use Dom\XPath;
@@ -19,6 +21,9 @@ use Eightfold\HtmlBuilder\Forms\TextArea;
 use Eightfold\HtmlBuilder\Forms\TextInput;
 use Eightfold\HtmlBuilder\PropertyInterface;
 
+use Eightfold\EfqsContracts\SubclassRationale;
+
+#[SubclassRationale('PHPUnit test harness requires extending the test case base.')]
 final class ControlGuidanceTest extends TestCase
 {
     /** @return iterable<string, array{string}> */
@@ -81,9 +86,17 @@ final class ControlGuidanceTest extends TestCase
         ];
 
         foreach (self::controls() as [$mode]) {
-            foreach ($cases as $case => [$properties, $warning, $ids]) {
-                yield $mode . ': ' . $case => [$mode, $properties, $warning, $ids];
-            }
+            yield from self::casesFor($mode, $cases);
+        }
+    }
+    /**
+     * @param array<string, array{list<string>, string, list<string>}> $cases
+     * @return Generator<string, array{0: string, 1: list<string>, 2: string, 3: list<string>}>
+     */
+    private static function casesFor(string $mode, array $cases): Generator
+    {
+        foreach ($cases as $case => $tuple) {
+            yield "{$mode}: {$case}" => [$mode, ...$tuple];
         }
     }
 
